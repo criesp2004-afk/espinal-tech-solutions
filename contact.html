@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espinal Tech Solutions - Contact</title>
+
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Espinal Tech Solutions</h1>
+
+        <nav>
+            <a href="index.html">Home</a> |
+            <a href="about.html">About</a> |
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Contact Us</h2>
+
+        
+<div class="contact-layout">
+
+    <section class="contact-info">
+        <h3>Our Contact Information</h3>
+
+        <p>
+            Email:
+            <a href="mailto:info@espinaltechsolutions.com">
+                info@espinaltechsolutions.com
+            </a>
+        </p>
+
+        <p>
+            Phone:
+            <a href="tel:+12155550123">
+                +1 (215) 555-0123
+            </a>
+        </p>
+
+        <p>
+            Espinal Tech Solutions provides computer
+            support and cybersecurity services to
+            individuals and small businesses.
+        </p>
+    </section>
+
+    <section class="map-section">
+        <h3>Find Us</h3>
+
+        <p>Explore the Philadelphia area using our map.</p>
+
+        <iframe
+            src="https://www.google.com/maps?q=Philadelphia,+PA&output=embed"
+            width="100%"
+            height="300"
+            title="Google Maps - Philadelphia"
+            style="border:0;"
+            allowfullscreen
+            loading="lazy">
+        </iframe>
+    </section>
+
+</div>
+
+        <h3>Listen to Our Cybersecurity Message</h3>
+
+<p>
+    Learn more about how Espinal Tech Solutions helps individuals
+    and small businesses protect their technology and digital information.
+</p>
+
+<audio controls>
+    <source src="media/cybersecurity-audio.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+
+
+<h3>Request Technical Support</h3>
+
+<p>
+    Complete the form below to request computer support,
+    cybersecurity assistance, or a security consultation.
+</p>
+
+<form action="#" method="post">
+
+    <p>
+        <label for="customer-name">Full Name:</label><br>
+        <input type="text" id="customer-name"
+               name="customer_name"
+               placeholder="Enter your full name" required>
+    </p>
+
+    <p>
+        <label for="customer-email">Email Address:</label><br>
+        <input type="email" id="customer-email"
+               name="customer_email"
+               placeholder="you@example.com" required>
+    </p>
+
+    <p>
+    <label for="customer-phone">Phone Number:</label><br>
+    <input type="tel" id="customer-phone"
+           name="customer_phone"
+           pattern="[0-9]{10}"
+           maxlength="10"
+           placeholder="10 digits only"
+           title="Enter exactly 10 digits without spaces or dashes"
+           required>
+</p>
+
+    <p>
+        <label for="account-password">Create a Password:</label><br>
+        <input type="password" id="account-password"
+               name="account_password"
+               minlength="8" required>
+    </p>
+
+    <fieldset>
+        <legend>Preferred Service Type:</legend>
+
+        <input type="radio" id="computer-support"
+               name="service_type" value="Computer Support" required>
+        <label for="computer-support">Computer Support</label><br>
+
+        <input type="radio" id="security-assessment"
+               name="service_type" value="Security Assessment">
+        <label for="security-assessment">Security Assessment</label><br>
+
+        <input type="radio" id="network-security"
+               name="service_type" value="Network Security">
+        <label for="network-security">Network Security</label><br>
+
+        <input type="radio" id="consultation"
+               name="service_type" value="Security Consultation">
+        <label for="consultation">Security Consultation</label>
+    </fieldset>
+
+    <fieldset>
+        <legend>Additional Services (select any):</legend>
+
+        <input type="checkbox" id="device-security"
+               name="additional_services[]" value="Device Security">
+        <label for="device-security">Device Security</label><br>
+
+        <input type="checkbox" id="network-troubleshooting"
+               name="additional_services[]" value="Network Troubleshooting">
+        <label for="network-troubleshooting">Network Troubleshooting</label><br>
+
+        <input type="checkbox" id="security-guidance"
+               name="additional_services[]" value="Security Guidance">
+        <label for="security-guidance">Security Guidance</label>
+    </fieldset>
+
+    <p>
+        <label for="contact-method">Preferred Contact Method:</label><br>
+        <select id="contact-method" name="contact_method" required>
+            <option value="">-- Select a method --</option>
+            <option value="Email">Email</option>
+            <option value="Phone">Phone</option>
+            <option value="Video Call">Video Call</option>
+        </select>
+    </p>
+
+    <p>
+        <button type="submit">Submit Support Request</button>
+    </p>
+
+</form>
+
+        <section class="discussion-section">
+
+    <h2>Customer Discussion & Feedback</h2>
+
+    <p>
+        Have questions about cybersecurity or our services?
+        Join the discussion below to share your experiences,
+        ask questions, and connect with other customers.
+    </p>
+
+    <div class="discussion-wrapper">
+
+        <div id="disqus_thread"></div>
+
+    </div>
+
+</section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Espinal Tech Solutions</p>
+    </footer>
+
+<script>
+    // Access the contact form
+    const form = document.querySelector("form");
+
+    // Run validation when the customer submits the form
+    form.addEventListener("submit", function(event) {
+
+        // Get the customer's information
+        const email = document.getElementById("customer-email").value.trim();
+        const phone = document.getElementById("customer-phone").value.trim();
+        const password = document.getElementById("account-password").value;
+
+        // Check email format
+        if (!email.includes("@") || !email.includes(".")) {
+            alert("Please enter a valid email address.");
+            event.preventDefault();
+            return;
+        }
+
+        // Check that the phone number contains exactly 10 digits
+        if (!/^[0-9]{10}$/.test(phone)) {
+            alert("Please enter a phone number containing exactly 10 digits.");
+            event.preventDefault();
+            return;
+        }
+
+        // Require at least one number in the password
+        if (!/[0-9]/.test(password)) {
+            alert("Your password must contain at least one number.");
+            event.preventDefault();
+            return;
+        }
+
+    });
+</script>
+
+<script>
+
+    var disqus_config = function () {
+        this.page.url ='https://www.espinaltechsolutions.com/contact.html';
+        this.page.identifier = 'espinal-tech-solutions-contact';
+    };
+
+    (function() {
+        var d = document;
+        var s = d.createElement('script');
+        s.src = 'https://espinal-tech-solutions.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+</body>
+</html>
